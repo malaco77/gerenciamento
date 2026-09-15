@@ -1,0 +1,49 @@
+name: Publicar PrintFlow Local atual
+
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap-printflow-latest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Baixar artefato validado do PrintFlow 0.1.4
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            'https://sdmntpreastus.oaiusercontent.com/files/00000000-9db4-81f9-9e08-1c213c7331b9/raw?se=2026-09-15T15%3A21%3A10Z&sp=r&sv=2026-02-06&sr=b&scid=17b143f7-afc9-5af2-ab9c-3bf44a362c7f&skoid=a6356955-0ca0-4033-9150-c0c162458498&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-09-15T11%3A11%3A27Z&ske=2026-09-16T11%3A11%3A27Z&sks=b&skv=2026-02-06&sig=BHjHoTGnBn1%2BlwhW209b%2FQKkiakbbQzc8NZxoK1qdf8%3D' \
+            -o printflow-artifact.zip
+          rm -rf extract
+          mkdir extract
+          unzip -q printflow-artifact.zip -d extract
+          installer="$(find extract/bundle/nsis -maxdepth 1 -type f -name '*setup.exe' | head -n 1)"
+          test -n "$installer"
+          cp "$installer" PrintFlow-Local-Setup.exe
+          sha256sum PrintFlow-Local-Setup.exe | awk '{print $1}' > installer.sha256
+          sha="$(cat installer.sha256)"
+          cat > latest.json <<EOF
+          {
+            "version": "0.1.4",
+            "file": "PrintFlow-Local-Setup.exe",
+            "sha256": "$sha"
+          }
+          EOF
+
+      - name: Publicar instalador estável
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PrintFlow-Local-Setup.exe latest.json
+          git commit -m 'release: publicar PrintFlow Local 0.1.4' || exit 0
+          git push

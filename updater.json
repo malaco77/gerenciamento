@@ -1,9 +1,9 @@
 {
-  "version": "0.1.8",
+  "version": "0.1.9",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQ1N5a2k3SmYzaHJFZ3NUbkw5MUNjUDV4blRUVEpPWG00K05HbGRQeVJmMUZiY0swc0RzcEg0d1cwQklOS3Jqa3VITUtMMVlDVldsN3ZsSkwzTU5xMW1TQ0twb0ZkR3c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE3NDk2CWZpbGU6UHJpbnRGbG93IExvY2FsXzAuMS44X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOApLODJWZjFtQmlsdzcwbjVieVVlOHBkVis5ZmlaT1l4Y1FOU2QxMnVUUEhrUkpKVUNZMlEvYnhRTGJzUDh0ZnZVb1JtTUFQY21PR1N2eVlCRlM1M0dDUT09Cg==",
-      "url": "https://raw.githubusercontent.com/malaco77/gerenciamento/main/PrintFlow-Local-0.1.8-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQ1N5a2k3SmYzaGlBb0RBVWRRSHNsNGFwRkFScnE1UW5VR3R1RXhRMTR2N0ZvV1dlY3ZHME1hUGFwZ2hJc0laOC93S2dwS0xkV3RpVUFjek9sZG9SYktmcmZCbDBmMVFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjUwNzA2CWZpbGU6UHJpbnRGbG93IExvY2FsXzAuMS45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOQpUTnJMVnk5Q0FJc3N6Q1VaNWZDaWlpaS9aOHFKTVdTMUVNTklwendZQlA2SDFubGcvTVo3Mk1DUDNrZEo1T0ZoRVd5c2djazlaTzBFVDJ5aGRoVWdBZz09Cg==",
+      "url": "https://raw.githubusercontent.com/malaco77/gerenciamento/main/PrintFlow-Local-0.1.9-x64-setup.exe"
     }
   }
 }
